@@ -6,20 +6,21 @@ DINOGEN is an open-source computational research platform for studying extinct d
 
 ## Phase 1 — Comparative Genomics MVP
 
-Python 3.12+, Biopython, MAFFT, IQ-TREE 2, SQLite (default metadata backend), Streamlit, and pytest.
+Python 3.12+, Biopython, MAFFT, IQ-TREE 2, SQLite, Streamlit, and pytest.
 
-### Status
+### Implementation status
 
-- [x] Scientific scope and provenance policy
-- [ ] Genome acquisition and accession manifest
-- [ ] FASTA integrity and quality checks
-- [ ] Orthology inference
-- [ ] MAFFT alignment
-- [ ] IQ-TREE phylogeny and ancestral-state reconstruction
-- [ ] Leave-one-species-out validation
-- [ ] Streamlit interface and initial report
+- [x] Scientific scope, provenance schema, and reference-taxa manifest
+- [x] FASTA structural/alphabet quality checks
+- [ ] Ensembl genome acquisition; NCBI Datasets CLI wrapper is present
+- [ ] Paralog-aware orthology inference
+- [x] MAFFT and IQ-TREE 2 command wrappers
+- [x] IQ-TREE ancestral-state posterior parser
+- [x] Held-out sequence comparison metrics; full leave-one-species-out orchestration pending
+- [x] Minimal Streamlit manifest/FASTA-QC interface
+- [x] Initial comparison report explicitly records that no sequence analysis has yet been performed
 
-A checked box means code and tests are present. Planned work is not represented as completed.
+A checked box means code exists; it does not imply external tools were run or scientific results were generated. Tests have not been claimed as passing until CI reports a successful run.
 
 ## Quick start
 
@@ -29,9 +30,10 @@ python -m venv .venv
 # Windows: .venv\\Scripts\\Activate.ps1
 python -m pip install -e ".[dev]"
 pytest
+streamlit run app.py
 ```
 
-Install MAFFT and IQ-TREE 2 separately and ensure their executables are on PATH. See [docs/INSTALLATION.md](docs/INSTALLATION.md).
+Install MAFFT, IQ-TREE 2, and the NCBI Datasets CLI separately and ensure their executables are on PATH. See [docs/INSTALLATION.md](docs/INSTALLATION.md).
 
 ## Data policy
 
