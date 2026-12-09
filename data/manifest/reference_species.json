@@ -42,26 +42,26 @@
     {
       "taxon": "Alligator mississippiensis",
       "common_name": "American alligator",
-      "provider": "NCBI GenBank",
-      "accession": "GCA_030867065.1",
+      "provider": "NCBI RefSeq",
+      "accession": "GCF_030867095.1",
       "assembly_name": "rAllMis1",
-      "accession_type": "GenBank",
-      "assembly_level": "Scaffold",
-      "source_url": "https://www.ncbi.nlm.nih.gov/bioproject/1006700",
+      "accession_type": "RefSeq",
+      "assembly_level": "Chromosome",
+      "source_url": "https://www.ncbi.nlm.nih.gov/datasets/genome/GCF_030867095.1/",
       "status": "accession_verified_pending_download",
-      "selection_note": "Vertebrate Genomes Project primary assembly; GenBank accession. A separate RefSeq assembly exists and must not be silently substituted."
+      "selection_note": "Reference assembly with NCBI Annotation Release RS_2023_09; NCBI reports 20,269 protein-coding genes. Selected over scaffold-only GCA_030867065.1 to retain same-assembly protein annotations."
     },
     {
       "taxon": "Crocodylus porosus",
       "common_name": "saltwater crocodile",
-      "provider": "NCBI GenBank",
-      "accession": "GCA_000768395.2",
-      "assembly_name": "Cpor_3.0",
-      "accession_type": "GenBank",
+      "provider": "NCBI RefSeq",
+      "accession": "GCF_001723895.1",
+      "assembly_name": "CroPor_comp1",
+      "accession_type": "RefSeq",
       "assembly_level": "Scaffold",
-      "source_url": "https://ngdc.cncb.ac.cn/gwh/ncbi_assembly/37777/show",
+      "source_url": "https://www.ncbi.nlm.nih.gov/datasets/genome/GCF_001723895.1/",
       "status": "accession_verified_pending_download",
-      "selection_note": "Latest selected Cpor_3.0 assembly; GenBank-only accession, no paired RefSeq accession shown."
+      "selection_note": "Designated RefSeq reference with NCBI Annotation Release 100 and 14,717 protein-coding genes; older than Cpor_3.0 but selected because it supplies same-assembly protein annotations for orthology."
     }
   ],
   "limitations": [
