@@ -28,10 +28,10 @@ from dinogen.downloader import download_ncbi_assembly, extract_genomic_fastas, e
 
 archive = download_ncbi_assembly(
     "GCF_016699485.2",
-    "data/raw/chicken/GCF_016699485.2.zip",
+    "data/downloads/chicken/GCF_016699485.2.zip",
 )
-genomes = extract_genomic_fastas(archive, "data/processed/chicken/genome")
-proteomes = extract_protein_fastas(archive, "data/processed/chicken/protein")
+genomes = extract_genomic_fastas(archive, "data/genomes/chicken/genome")
+proteomes = extract_protein_fastas(archive, "data/genomes/chicken/protein")
 ```
 
 For the complete five-taxon acquisition and provenance registration, run:
