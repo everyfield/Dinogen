@@ -70,8 +70,8 @@ def test_download_requests_genome_protein_and_annotation(tmp_path, monkeypatch):
         captured["args"] = args
         archive_path = Path(args[args.index("--filename") + 1])
         with zipfile.ZipFile(archive_path, "w") as bundle:
-            bundle.writestr("ncbi_dataset/data/GCF_000001405.40/genomic.fna", ">chr1\\nACGT\\n")
-            bundle.writestr("ncbi_dataset/data/GCF_000001405.40/protein.faa", ">p1\\nMPEP\\n")
+            bundle.writestr("ncbi_dataset/data/GCF_000001405.40/genomic.fna", ">chr1\nACGT\n")
+            bundle.writestr("ncbi_dataset/data/GCF_000001405.40/protein.faa", ">p1\nMPEP\n")
         return subprocess.CompletedProcess(args, 0, "", "")
 
     monkeypatch.setattr(downloader.shutil, "which", lambda _: "datasets")
