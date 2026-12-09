@@ -1,11 +1,61 @@
 {
- "schema_version":"1.0",
- "purpose":"Comparative reference taxa only; not dinosaur genome samples.",
- "records":[
-  {"taxon":"Gallus gallus","common_name":"chicken","provider":"NCBI/Ensembl","accession":null,"assembly_version":null,"status":"pending"},
-  {"taxon":"Struthio camelus","common_name":"ostrich","provider":"NCBI/Ensembl","accession":null,"assembly_version":null,"status":"pending"},
-  {"taxon":"Dromaius novaehollandiae","common_name":"emu","provider":"NCBI/Ensembl","accession":null,"assembly_version":null,"status":"pending"},
-  {"taxon":"Alligator mississippiensis","common_name":"American alligator","provider":"NCBI/Ensembl","accession":null,"assembly_version":null,"status":"pending"},
-  {"taxon":"Crocodylus porosus","common_name":"saltwater crocodile","provider":"NCBI/Ensembl","accession":null,"assembly_version":null,"status":"pending"}
- ]
+  "schema_version": "1.1",
+  "purpose": "Living comparative reference taxa only; none is a direct sample of non-avian dinosaur DNA.",
+  "records": [
+    {
+      "taxon": "Gallus gallus",
+      "common_name": "chicken",
+      "provider": "NCBI RefSeq",
+      "accession": "GCF_016699485.2",
+      "assembly_name": "bGalGal1.mat.broiler.GRCg7b",
+      "assembly_level": "chromosome",
+      "source_url": "https://www.ncbi.nlm.nih.gov/datasets/genome/GCF_016699485.2/",
+      "status": "accession_verified_pending_download",
+      "notes": "Designated reference assembly. Broiler maternal haplotype; keep strain/haplotype context in downstream interpretation."
+    },
+    {
+      "taxon": "Struthio camelus",
+      "common_name": "ostrich",
+      "provider": "NCBI RefSeq",
+      "accession": "GCF_040807025.1",
+      "assembly_name": "bStrCam1.hap1",
+      "assembly_level": "chromosome",
+      "source_url": "https://www.ncbi.nlm.nih.gov/bioproject/1165802",
+      "status": "accession_verified_pending_download",
+      "notes": "Vertebrate Genomes Project reference assembly; haplotype 1."
+    },
+    {
+      "taxon": "Dromaius novaehollandiae",
+      "common_name": "emu",
+      "provider": "NCBI RefSeq",
+      "accession": "GCF_036370855.1",
+      "assembly_name": "bDroNov1.hap1",
+      "assembly_level": "chromosome",
+      "source_url": "https://www.ncbi.nlm.nih.gov/bioproject/1099263",
+      "status": "accession_verified_pending_download",
+      "notes": "Vertebrate Genomes Project designated reference assembly; haplotype 1."
+    },
+    {
+      "taxon": "Alligator mississippiensis",
+      "common_name": "American alligator",
+      "provider": "NCBI GenBank",
+      "accession": "GCA_030867065.1",
+      "assembly_name": "rAllMis1",
+      "assembly_level": "scaffold",
+      "source_url": "https://www.ncbi.nlm.nih.gov/bioproject/1006700",
+      "status": "accession_verified_pending_download",
+      "notes": "Vertebrate Genomes Project assembly. GenBank-only in the cited record; protein annotation availability must be checked separately."
+    },
+    {
+      "taxon": "Crocodylus porosus",
+      "common_name": "saltwater crocodile",
+      "provider": "NCBI GenBank",
+      "accession": "GCA_000768395.2",
+      "assembly_name": "Cpor_3.0",
+      "assembly_level": "scaffold",
+      "source_url": "https://ngdc.cncb.ac.cn/gwh/ncbi_assembly/37777/show",
+      "status": "accession_verified_pending_download",
+      "notes": "GenBank assembly; scaffold-level draft. Protein annotation availability must be checked separately."
+    }
+  ]
 }
