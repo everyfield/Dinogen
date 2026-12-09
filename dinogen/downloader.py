@@ -88,3 +88,36 @@ def extract_genomic_fastas(archive: str | Path, destination: str | Path) -> tupl
                 raise DownloadError(f"Extracted genomic FASTA is empty: {info.filename}")
             extracted.append(target)
     return tuple(extracted)
+
+
+def extract_protein_fastas(archive: str | Path, destination: str | Path) -> tuple[Path, ...]:
+    """Extract NCBI protein FASTA (.faa) files for downstream orthology tools."""
+    archive, destination = Path(archive), Path(destination)
+    if not zipfile.is_zipfile(archive):
+        raise DownloadError("Input is not a valid NCBI Datasets ZIP archive.")
+    extracted: list[Path] = []
+    destination.mkdir(parents=True, exist_ok=True)
+    with zipfile.ZipFile(archive) as bundle:
+        candidates = [
+            info for info in bundle.infolist()
+            if not info.is_dir()
+            and info.filename.startswith("ncbi_dataset/data/")
+            and info.filename.lower().endswith(".faa")
+        ]
+        if not candidates:
+            raise DownloadError("Archive contains no protein .faa files in ncbi_dataset/data/.")
+        for info in candidates:
+            relative = PurePosixPath(info.filename)
+            if relative.is_absolute() or ".." in relative.parts or "\\\\" in info.filename:
+                raise DownloadError(f"Unsafe archive path: {info.filename}")
+            target = destination.joinpath(*relative.parts[2:])
+            target.parent.mkdir(parents=True, exist_ok=True)
+            if target.exists():
+                raise DownloadError(f"Duplicate archive path would overwrite an extracted file: {info.filename}")
+            with bundle.open(info) as source, target.open("xb") as output:
+                shutil.copyfileobj(source, output)
+            if target.stat().st_size == 0:
+                target.unlink()
+                raise DownloadError(f"Extracted protein FASTA is empty: {info.filename}")
+            extracted.append(target)
+    return tuple(extracted)
