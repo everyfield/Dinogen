@@ -58,3 +58,32 @@ def test_extracts_protein_fasta_for_orthology(tmp_path):
     assert len(outputs) == 1
     assert outputs[0].name == "protein.faa"
     assert outputs[0].read_text() == ">XP_1\nMPEPTIDE\n"
+
+
+def test_download_requests_genome_protein_and_annotation(tmp_path, monkeypatch):
+    import subprocess
+    import dinogen.downloader as downloader
+
+    captured = {}
+
+    def fake_run(args, **kwargs):
+        captured["args"] = args
+        archive_path = Path(args[args.index("--filename") + 1])
+        with zipfile.ZipFile(archive_path, "w") as bundle:
+            bundle.writestr("ncbi_dataset/data/GCF_000001405.40/genomic.fna", ">chr1\\nACGT\\n")
+            bundle.writestr("ncbi_dataset/data/GCF_000001405.40/protein.faa", ">p1\\nMPEP\\n")
+        return subprocess.CompletedProcess(args, 0, "", "")
+
+    monkeypatch.setattr(downloader.shutil, "which", lambda _: "datasets")
+    monkeypatch.setattr(downloader.subprocess, "run", fake_run)
+    target = tmp_path / "genome.zip"
+    assert downloader.download_ncbi_assembly("GCF_000001405.40", target) == target
+    assert captured["args"][captured["args"].index("--include") + 1] == "genome,protein,gff3"
+
+
+def test_download_rejects_unknown_include_type(tmp_path, monkeypatch):
+    import dinogen.downloader as downloader
+
+    monkeypatch.setattr(downloader.shutil, "which", lambda _: "datasets")
+    with pytest.raises(ValueError):
+        downloader.download_ncbi_assembly("GCF_000001405.40", tmp_path / "x.zip", include=("everything",))
