@@ -14,6 +14,7 @@ from dinogen.downloader import (
     extract_genomic_fastas,
     extract_protein_fastas,
     sha256_file,
+    validate_assembly_accession,
 )
 from dinogen.provenance import add_dataset, connect
 
@@ -28,11 +29,13 @@ def load_manifest(path: str | Path) -> list[dict[str, Any]]:
     records = payload.get("records")
     if not isinstance(records, list) or not records:
         raise ValueError("Manifest must contain a non-empty records array.")
-    required = {"taxon", "accession", "source_url"}
+    required = {"taxon", "common_name", "provider", "accession", "source_url"}
     for record in records:
         missing = required - record.keys()
         if missing:
             raise ValueError(f"Manifest record is missing fields: {sorted(missing)}")
+    for record in records:
+        validate_assembly_accession(record["accession"])
     accessions = [record["accession"] for record in records]
     if len(accessions) != len(set(accessions)):
         raise ValueError("Manifest contains duplicate assembly accessions.")
@@ -61,6 +64,7 @@ def download_reference_panel(
             raise ValueError(f"Taxa not present in manifest: {sorted(missing)}")
 
     root = Path(data_root)
+    Path(database_path).parent.mkdir(parents=True, exist_ok=True)
     database = connect(database_path)
     results: list[dict[str, Any]] = []
     try:
