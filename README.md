@@ -12,7 +12,7 @@ Python 3.12+, Biopython, MAFFT, IQ-TREE 2, SQLite, Streamlit, and pytest.
 
 - [x] Scientific scope, provenance schema, and reference-taxa manifest
 - [x] FASTA structural/alphabet quality checks
-- [ ] Ensembl genome acquisition; NCBI Datasets CLI wrapper is present
+- [x] Five pinned NCBI assembly accessions documented; NCBI Datasets download wrapper requests genome/protein/GFF3 products
 - [ ] Paralog-aware orthology inference
 - [x] MAFFT and IQ-TREE 2 command wrappers
 - [x] IQ-TREE ancestral-state posterior parser
@@ -20,7 +20,7 @@ Python 3.12+, Biopython, MAFFT, IQ-TREE 2, SQLite, Streamlit, and pytest.
 - [x] Minimal Streamlit manifest/FASTA-QC interface
 - [x] Initial comparison report explicitly records that no sequence analysis has yet been performed
 
-A checked box means code exists; it does not imply external tools were run or scientific results were generated. Tests have not been claimed as passing until CI reports a successful run.
+A checked box means code exists; it does not imply external tools were run or scientific results were generated. CI has passed for the current downloader test suite; see the repository Actions tab for the latest run.
 
 ## Quick start
 
@@ -33,7 +33,7 @@ pytest
 streamlit run app.py
 ```
 
-Install MAFFT, IQ-TREE 2, and the NCBI Datasets CLI separately and ensure their executables are on PATH. See [docs/INSTALLATION.md](docs/INSTALLATION.md).
+Install MAFFT, IQ-TREE 2, and the NCBI Datasets CLI separately and ensure their executables are on PATH. See [docs/INSTALLATION.md](docs/INSTALLATION.md) and [docs/REFERENCE_ASSEMBLIES.md](docs/REFERENCE_ASSEMBLIES.md) for pinned accessions and caveats.
 
 ## Data policy
 
