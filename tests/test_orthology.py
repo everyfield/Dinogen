@@ -12,7 +12,7 @@ from dinogen.orthology import OrthologyError, run_orthofinder, validate_proteome
 def _proteomes(path: Path):
     path.mkdir()
     for name in ("chicken", "ostrich", "emu", "alligator", "crocodile"):
-        (path / f"{name}.faa").write_text(f">{name}_gene1\\nMPEPTIDE\\n", encoding="utf-8")
+        (path / f"{name}.faa").write_text(f">{name}_gene1\nMPEPTIDE\n", encoding="utf-8")
     return path
 
 
@@ -24,8 +24,8 @@ def test_validates_five_protein_fastas(tmp_path):
 def test_rejects_duplicate_protein_ids(tmp_path):
     directory = tmp_path / "proteomes"
     directory.mkdir()
-    (directory / "species_a.faa").write_text(">gene1\\nMPEP\\n>gene1\\nMPEP\\n")
-    (directory / "species_b.faa").write_text(">gene2\\nMPEP\\n")
+    (directory / "species_a.faa").write_text(">gene1\nMPEP\n>gene1\nMPEP\n")
+    (directory / "species_b.faa").write_text(">gene2\nMPEP\n")
     with pytest.raises(OrthologyError, match="Duplicate protein ID"):
         validate_proteome_directory(directory)
 
@@ -33,8 +33,8 @@ def test_rejects_duplicate_protein_ids(tmp_path):
 def test_rejects_invalid_protein_symbols(tmp_path):
     directory = tmp_path / "proteomes"
     directory.mkdir()
-    (directory / "species_a.faa").write_text(">gene1\\nMP?P\\n")
-    (directory / "species_b.faa").write_text(">gene2\\nMPEP\\n")
+    (directory / "species_a.faa").write_text(">gene1\nMP?P\n")
+    (directory / "species_b.faa").write_text(">gene2\nMPEP\n")
     with pytest.raises(OrthologyError, match="Invalid amino-acid"):
         validate_proteome_directory(directory)
 
