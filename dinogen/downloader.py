@@ -32,16 +32,24 @@ def sha256_file(path: str | Path) -> str:
     return digest.hexdigest()
 
 
-def download_ncbi_assembly(accession: str, destination: str | Path) -> Path:
+def download_ncbi_assembly(
+    accession: str,
+    destination: str | Path,
+    include: tuple[str, ...] = ("genome", "protein", "gff3"),
+) -> Path:
     """Download one explicitly supplied assembly accession using NCBI Datasets CLI."""
     validate_assembly_accession(accession)
     executable = shutil.which("datasets")
     if executable is None:
         raise DownloadError("NCBI Datasets CLI is not installed or not on PATH.")
+    allowed = {"genome", "protein", "cds", "gff3", "gtf", "rna", "seq-report"}
+    if not include or any(item not in allowed for item in include):
+        raise ValueError(f"include must contain one or more of: {', '.join(sorted(allowed))}")
     destination = Path(destination)
     destination.parent.mkdir(parents=True, exist_ok=True)
     result = subprocess.run(
-        [executable, "download", "genome", "accession", accession, "--filename", str(destination)],
+        [executable, "download", "genome", "accession", accession,
+         "--include", ",".join(include), "--filename", str(destination)],
         capture_output=True,
         text=True,
         check=False,
