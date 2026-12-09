@@ -77,11 +77,11 @@ def extract_genomic_fastas(archive: str | Path, destination: str | Path) -> tupl
             raise DownloadError("Archive contains no genomic .fna/.fna.gz files in ncbi_dataset/data/.")
         for info in candidates:
             relative = PurePosixPath(info.filename)
-            if relative.is_absolute() or ".." in relative.parts or not relative.parts:
+            if relative.is_absolute() or ".." in relative.parts or not relative.parts or "\\\\" in info.filename:
                 raise DownloadError(f"Unsafe archive path: {info.filename}")
             target = destination.joinpath(*relative.parts[2:])
             target.parent.mkdir(parents=True, exist_ok=True)
-            with bundle.open(info) as source, target.open("wb") as output:
+            if target.exists():\n                raise DownloadError(f"Duplicate archive path would overwrite an extracted file: {info.filename}")\n            with bundle.open(info) as source, target.open("xb") as output:
                 shutil.copyfileobj(source, output)
             if target.stat().st_size == 0:
                 target.unlink()
