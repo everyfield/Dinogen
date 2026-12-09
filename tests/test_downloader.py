@@ -46,3 +46,14 @@ def test_rejects_non_zip(tmp_path):
     archive.write_text("not a zip")
     with pytest.raises(DownloadError):
         extract_genomic_fastas(archive, tmp_path / "out")
+
+
+def test_extracts_protein_fasta_for_orthology(tmp_path):
+    archive = tmp_path / "dataset.zip"
+    with zipfile.ZipFile(archive, "w") as bundle:
+        bundle.writestr("ncbi_dataset/data/GCF_000001405.40/protein.faa", ">XP_1\nMPEPTIDE\n")
+        bundle.writestr("ncbi_dataset/data/GCF_000001405.40/genomic.fna", ">chr1\nACGT\n")
+    outputs = extract_protein_fastas(archive, tmp_path / "proteins")
+    assert len(outputs) == 1
+    assert outputs[0].name == "protein.faa"
+    assert outputs[0].read_text() == ">XP_1\nMPEPTIDE\n"
