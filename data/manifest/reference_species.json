@@ -37,7 +37,7 @@
       "assembly_level": "Chromosome",
       "source_url": "https://www.ncbi.nlm.nih.gov/datasets/genome/GCF_036370855.1/",
       "status": "accession_verified_pending_download",
-      "selection_note": "Vertebrate Genomes Project haplotype 1; NCBI RefSeq annotation release RS_2024_04; 17,857 protein-coding genes reported by assembly metadata source."
+      "selection_note": "Vertebrate Genomes Project haplotype 1; NCBI RefSeq annotation release RS_2024_04; annotated protein records are available."
     },
     {
       "taxon": "Alligator mississippiensis",
