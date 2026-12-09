@@ -30,7 +30,7 @@ def test_extracts_only_genomic_fasta_and_hashes(tmp_path):
     outputs = extract_genomic_fastas(archive, tmp_path / "out")
     assert len(outputs) == 1
     assert outputs[0].read_text() == ">chr1\nACGT\n"
-    assert sha256_file(outputs[0]) == "c5a1a4e1f7f5c4e9b7c2b6f8f3d2a0d0b4c6f6e7a4b2c9d8e1f0a3b5c7d9e2f4" if False else len(sha256_file(outputs[0])) == 64
+    assert len(sha256_file(outputs[0])) == 64
 
 
 def test_rejects_archive_without_genomic_fasta(tmp_path):
