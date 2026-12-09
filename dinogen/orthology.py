@@ -1,7 +1,6 @@
 """OrthoFinder orchestration with explicit proteome and isoform checks."""
 from __future__ import annotations
 
-import hashlib
 import json
 import shutil
 import subprocess
@@ -9,9 +8,9 @@ from pathlib import Path
 
 from Bio import SeqIO
 
-from dinogen.downloader import DownloadError, sha256_file
+from dinogen.downloader import sha256_file
 
-PROTEIN_ALPHABET = set("ABCDEFGHIKLMNPQRSTVWXYZ*UO")
+PROTEIN_ALPHABET = set("ABCDEFGHIKLMNPQRSTVWXYZ*UOJ")
 
 
 class OrthologyError(RuntimeError):
@@ -57,6 +56,9 @@ def prepare_primary_transcripts(
     """Use OrthoFinder's helper to retain the longest protein isoform per gene."""
     proteome_directory = Path(proteome_directory)
     validate_proteome_directory(proteome_directory)
+    output = proteome_directory / "primary_transcripts"
+    if output.exists():
+        raise OrthologyError(f"Primary-transcript output already exists; inspect or remove it before rerunning: {output}")
     command = shutil.which(executable)
     if command is None:
         raise OrthologyError(
@@ -70,7 +72,6 @@ def prepare_primary_transcripts(
     )
     if result.returncode:
         raise OrthologyError(f"primary_transcript failed ({result.returncode}): {result.stderr.strip()}")
-    output = proteome_directory / "primary_transcripts"
     validate_proteome_directory(output)
     return output
 
@@ -98,13 +99,16 @@ def run_orthofinder(
     if executable_path is None:
         raise OrthologyError("OrthoFinder executable not found on PATH.")
     output = Path(output_directory)
-    output.mkdir(parents=True, exist_ok=True)
+    output.parent.mkdir(parents=True, exist_ok=True)
+    if output.exists() and any(output.iterdir()):
+        raise OrthologyError(f"Output directory must be empty: {output}")
     command = [
         executable_path, "-f", str(input_directory),
         "-S", "diamond", "-M", "msa", "-A", "famsa", "-T", "fasttree",
         "-t", str(threads), "-a", str(analysis_threads), "-o", str(output),
     ]
     result = subprocess.run(command, capture_output=True, text=True, check=False)
+    output.mkdir(parents=True, exist_ok=True)
     metadata = {
         "tool": "OrthoFinder",
         "command": command,
