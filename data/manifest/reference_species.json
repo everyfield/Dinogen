@@ -1,6 +1,7 @@
 {
   "schema_version": "1.1",
-  "purpose": "Living comparative reference taxa only; none is a direct sample of non-avian dinosaur DNA.",
+  "purpose": "Living comparative reference taxa only; none is a non-avian dinosaur genome sample.",
+  "retrieval_checked": "2026-12-09",
   "records": [
     {
       "taxon": "Gallus gallus",
@@ -8,10 +9,10 @@
       "provider": "NCBI RefSeq",
       "accession": "GCF_016699485.2",
       "assembly_name": "bGalGal1.mat.broiler.GRCg7b",
-      "assembly_level": "chromosome",
+      "accession_type": "RefSeq",
       "source_url": "https://www.ncbi.nlm.nih.gov/datasets/genome/GCF_016699485.2/",
       "status": "accession_verified_pending_download",
-      "notes": "Designated reference assembly. Broiler maternal haplotype; keep strain/haplotype context in downstream interpretation."
+      "selection_note": "RefSeq annotated chicken assembly listed by NCBI; one haplotype/reference representation, not a population panel."
     },
     {
       "taxon": "Struthio camelus",
@@ -19,43 +20,49 @@
       "provider": "NCBI RefSeq",
       "accession": "GCF_040807025.1",
       "assembly_name": "bStrCam1.hap1",
-      "assembly_level": "chromosome",
-      "source_url": "https://www.ncbi.nlm.nih.gov/bioproject/1165802",
+      "accession_type": "RefSeq",
+      "source_url": "https://www.ncbi.nlm.nih.gov/datasets/genome/GCF_040807025.1/",
       "status": "accession_verified_pending_download",
-      "notes": "Vertebrate Genomes Project reference assembly; haplotype 1."
+      "selection_note": "Chromosome-level haplotype 1 assembly; NCBI annotation release RS_2024_10 and protein-coding records are available."
     },
     {
       "taxon": "Dromaius novaehollandiae",
       "common_name": "emu",
-      "provider": "NCBI RefSeq",
-      "accession": "GCF_036370855.1",
-      "assembly_name": "bDroNov1.hap1",
-      "assembly_level": "chromosome",
-      "source_url": "https://www.ncbi.nlm.nih.gov/bioproject/1099263",
+      "provider": "NCBI GenBank",
+      "accession": "GCA_016128335.2",
+      "assembly_name": "ZJU2.0",
+      "accession_type": "GenBank",
+      "source_url": "https://www.ncbi.nlm.nih.gov/datasets/genome/GCA_016128335.2/",
       "status": "accession_verified_pending_download",
-      "notes": "Vertebrate Genomes Project designated reference assembly; haplotype 1."
+      "selection_note": "Chromosome-level haploid assembly; NCBI page reports 39 chromosomes. Confirm protein annotation availability after download."
     },
     {
       "taxon": "Alligator mississippiensis",
       "common_name": "American alligator",
-      "provider": "NCBI GenBank",
-      "accession": "GCA_030867065.1",
+      "provider": "NCBI RefSeq",
+      "accession": "GCF_030867095.1",
       "assembly_name": "rAllMis1",
-      "assembly_level": "scaffold",
-      "source_url": "https://www.ncbi.nlm.nih.gov/bioproject/1006700",
+      "accession_type": "RefSeq",
+      "source_url": "https://www.ncbi.nlm.nih.gov/datasets/genome/GCF_030867095.1/",
       "status": "accession_verified_pending_download",
-      "notes": "Vertebrate Genomes Project assembly. GenBank-only in the cited record; protein annotation availability must be checked separately."
+      "selection_note": "Current NCBI RefSeq assembly cited by NCBI gene records; annotation release RS_2023_09."
     },
     {
       "taxon": "Crocodylus porosus",
       "common_name": "saltwater crocodile",
-      "provider": "NCBI GenBank",
-      "accession": "GCA_000768395.2",
-      "assembly_name": "Cpor_3.0",
-      "assembly_level": "scaffold",
-      "source_url": "https://ngdc.cncb.ac.cn/gwh/ncbi_assembly/37777/show",
+      "provider": "NCBI RefSeq",
+      "accession": "GCF_001723895.1",
+      "assembly_name": "CroPor_comp1",
+      "accession_type": "RefSeq",
+      "source_url": "https://www.ncbi.nlm.nih.gov/datasets/genome/GCF_001723895.1/",
       "status": "accession_verified_pending_download",
-      "notes": "GenBank assembly; scaffold-level draft. Protein annotation availability must be checked separately."
+      "selection_note": "Annotated reference assembly with protein-coding gene models; scaffold-level assembly."
     }
+  ],
+  "limitations": [
+    "Accession lookup does not prove the local download is complete or uncorrupted.",
+    "Assembly quality and annotation consistency differ among taxa.",
+    "Do not treat missing annotations as gene loss.",
+    "Do not label inferred ancestral states as verified dinosaur DNA."
   ]
 }
