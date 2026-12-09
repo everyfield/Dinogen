@@ -1,0 +1,11 @@
+{
+ "schema_version":"1.0",
+ "purpose":"Comparative reference taxa only; not dinosaur genome samples.",
+ "records":[
+  {"taxon":"Gallus gallus","common_name":"chicken","provider":"NCBI/Ensembl","accession":null,"assembly_version":null,"status":"pending"},
+  {"taxon":"Struthio camelus","common_name":"ostrich","provider":"NCBI/Ensembl","accession":null,"assembly_version":null,"status":"pending"},
+  {"taxon":"Dromaius novaehollandiae","common_name":"emu","provider":"NCBI/Ensembl","accession":null,"assembly_version":null,"status":"pending"},
+  {"taxon":"Alligator mississippiensis","common_name":"American alligator","provider":"NCBI/Ensembl","accession":null,"assembly_version":null,"status":"pending"},
+  {"taxon":"Crocodylus porosus","common_name":"saltwater crocodile","provider":"NCBI/Ensembl","accession":null,"assembly_version":null,"status":"pending"}
+ ]
+}
