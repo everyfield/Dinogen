@@ -81,7 +81,9 @@ def extract_genomic_fastas(archive: str | Path, destination: str | Path) -> tupl
                 raise DownloadError(f"Unsafe archive path: {info.filename}")
             target = destination.joinpath(*relative.parts[2:])
             target.parent.mkdir(parents=True, exist_ok=True)
-            if target.exists():\n                raise DownloadError(f"Duplicate archive path would overwrite an extracted file: {info.filename}")\n            with bundle.open(info) as source, target.open("xb") as output:
+            if target.exists():
+                raise DownloadError(f"Duplicate archive path would overwrite an extracted file: {info.filename}")
+            with bundle.open(info) as source, target.open("xb") as output:
                 shutil.copyfileobj(source, output)
             if target.stat().st_size == 0:
                 target.unlink()
