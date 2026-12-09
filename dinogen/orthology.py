@@ -125,7 +125,7 @@ def run_orthofinder(
         "stderr": result.stderr[-4000:],
     }
     (output / "dinogen_orthofinder_run.json").write_text(
-        json.dumps(metadata, indent=2) + "\\n", encoding="utf-8"
+        json.dumps(metadata, indent=2) + "\n", encoding="utf-8"
     )
     if result.returncode:
         raise OrthologyError(f"OrthoFinder failed ({result.returncode}): {result.stderr.strip()}")
