@@ -20,7 +20,7 @@ Python 3.12+, Biopython, MAFFT, IQ-TREE 2, SQLite, Streamlit, and pytest.
 - [x] Minimal Streamlit manifest/FASTA-QC interface
 - [x] Initial comparison report explicitly records that no sequence analysis has yet been performed
 
-A checked box means code exists; it does not imply external tools were run or scientific results were generated. CI has passed for the current downloader test suite; see the repository Actions tab for the latest run.
+A checked box means code exists; it does not imply external tools were run or scientific results were generated. CI runs the test suite on pushes; check the repository Actions tab for the latest result.
 
 ## Quick start
 
