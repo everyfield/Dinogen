@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.1",
+  "schema_version": "1.2",
   "purpose": "Living comparative reference taxa only; none is a non-avian dinosaur genome sample.",
   "retrieval_checked": "2026-12-09",
   "records": [
@@ -10,9 +10,10 @@
       "accession": "GCF_016699485.2",
       "assembly_name": "bGalGal1.mat.broiler.GRCg7b",
       "accession_type": "RefSeq",
+      "assembly_level": "Chromosome",
       "source_url": "https://www.ncbi.nlm.nih.gov/datasets/genome/GCF_016699485.2/",
       "status": "accession_verified_pending_download",
-      "selection_note": "RefSeq annotated chicken assembly listed by NCBI; one haplotype/reference representation, not a population panel."
+      "selection_note": "Broiler maternal haplotype reference assembly; not a population panel."
     },
     {
       "taxon": "Struthio camelus",
@@ -21,47 +22,52 @@
       "accession": "GCF_040807025.1",
       "assembly_name": "bStrCam1.hap1",
       "accession_type": "RefSeq",
+      "assembly_level": "Chromosome",
       "source_url": "https://www.ncbi.nlm.nih.gov/datasets/genome/GCF_040807025.1/",
       "status": "accession_verified_pending_download",
-      "selection_note": "Chromosome-level haplotype 1 assembly; NCBI annotation release RS_2024_10 and protein-coding records are available."
+      "selection_note": "Vertebrate Genomes Project haplotype 1; NCBI annotation release RS_2024_10."
     },
     {
       "taxon": "Dromaius novaehollandiae",
       "common_name": "emu",
-      "provider": "NCBI GenBank",
-      "accession": "GCA_016128335.2",
-      "assembly_name": "ZJU2.0",
-      "accession_type": "GenBank",
-      "source_url": "https://www.ncbi.nlm.nih.gov/datasets/genome/GCA_016128335.2/",
+      "provider": "NCBI RefSeq",
+      "accession": "GCF_036370855.1",
+      "assembly_name": "bDroNov1.hap1",
+      "accession_type": "RefSeq",
+      "assembly_level": "Chromosome",
+      "source_url": "https://www.ncbi.nlm.nih.gov/datasets/genome/GCF_036370855.1/",
       "status": "accession_verified_pending_download",
-      "selection_note": "Chromosome-level haploid assembly; NCBI page reports 39 chromosomes. Confirm protein annotation availability after download."
+      "selection_note": "Vertebrate Genomes Project haplotype 1; NCBI RefSeq annotation release RS_2024_04; 17,857 protein-coding genes reported by assembly metadata source."
     },
     {
       "taxon": "Alligator mississippiensis",
       "common_name": "American alligator",
-      "provider": "NCBI RefSeq",
-      "accession": "GCF_030867095.1",
+      "provider": "NCBI GenBank",
+      "accession": "GCA_030867065.1",
       "assembly_name": "rAllMis1",
-      "accession_type": "RefSeq",
-      "source_url": "https://www.ncbi.nlm.nih.gov/datasets/genome/GCF_030867095.1/",
+      "accession_type": "GenBank",
+      "assembly_level": "Scaffold",
+      "source_url": "https://www.ncbi.nlm.nih.gov/bioproject/1006700",
       "status": "accession_verified_pending_download",
-      "selection_note": "Current NCBI RefSeq assembly cited by NCBI gene records; annotation release RS_2023_09."
+      "selection_note": "Vertebrate Genomes Project primary assembly; GenBank accession. A separate RefSeq assembly exists and must not be silently substituted."
     },
     {
       "taxon": "Crocodylus porosus",
       "common_name": "saltwater crocodile",
-      "provider": "NCBI RefSeq",
-      "accession": "GCF_001723895.1",
-      "assembly_name": "CroPor_comp1",
-      "accession_type": "RefSeq",
-      "source_url": "https://www.ncbi.nlm.nih.gov/datasets/genome/GCF_001723895.1/",
+      "provider": "NCBI GenBank",
+      "accession": "GCA_000768395.2",
+      "assembly_name": "Cpor_3.0",
+      "accession_type": "GenBank",
+      "assembly_level": "Scaffold",
+      "source_url": "https://ngdc.cncb.ac.cn/gwh/ncbi_assembly/37777/show",
       "status": "accession_verified_pending_download",
-      "selection_note": "Annotated reference assembly with protein-coding gene models; scaffold-level assembly."
+      "selection_note": "Latest selected Cpor_3.0 assembly; GenBank-only accession, no paired RefSeq accession shown."
     }
   ],
   "limitations": [
-    "Accession lookup does not prove the local download is complete or uncorrupted.",
-    "Assembly quality and annotation consistency differ among taxa.",
+    "Accession lookup does not prove the local download is complete or checksum-verified.",
+    "Assembly levels and contiguity differ among taxa; retain these differences in downstream interpretation.",
+    "Protein annotation availability and annotation releases must be checked for each exact assembly.",
     "Do not treat missing annotations as gene loss.",
     "Do not label inferred ancestral states as verified dinosaur DNA."
   ]
