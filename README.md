@@ -33,7 +33,17 @@ pytest
 streamlit run app.py
 ```
 
-Install MAFFT, IQ-TREE 2, and the NCBI Datasets CLI separately and ensure their executables are on PATH. See [docs/INSTALLATION.md](docs/INSTALLATION.md), [docs/REFERENCE_ASSEMBLIES.md](docs/REFERENCE_ASSEMBLIES.md), and [docs/METHODOLOGY.md](docs/METHODOLOGY.md) for pinned accessions and analysis caveats.
+Install MAFFT, IQ-TREE 2, OrthoFinder (including DIAMOND, FAMSA, and FastTree), and the NCBI Datasets CLI separately and ensure their executables are on PATH. See [docs/INSTALLATION.md](docs/INSTALLATION.md), [docs/REFERENCE_ASSEMBLIES.md](docs/REFERENCE_ASSEMBLIES.md), and [docs/METHODOLOGY.md](docs/METHODOLOGY.md) for pinned accessions and analysis caveats.
+
+### Acquire the five-taxon reference panel
+
+After installing the NCBI Datasets CLI, run the download explicitly:
+
+```bash
+python -m dinogen.reference_panel
+```
+
+This downloads the five pinned assemblies, requests genome/protein/GFF3 products, extracts available FASTA files, and registers archive and file SHA-256 checksums in `dinogen.sqlite3`. Protein FASTA is not guaranteed for every assembly; missing products are recorded rather than replaced with another assembly. Downloads may be large. Raw data are excluded from Git. To download one taxon only, pass `--taxon "Gallus gallus"` (repeat `--taxon` for multiple taxa).
 
 ## Data policy
 
