@@ -13,7 +13,7 @@ Python 3.12+, Biopython, MAFFT, IQ-TREE 2, SQLite, Streamlit, and pytest.
 - [x] Scientific scope, provenance schema, and reference-taxa manifest
 - [x] FASTA structural/alphabet quality checks
 - [x] Five pinned NCBI assembly accessions documented; NCBI Datasets download wrapper requests genome/protein/GFF3 products
-- [ ] Paralog-aware orthology inference
+- [x] OrthoFinder orchestration, proteome validation, primary-isoform preparation, and run provenance; actual five-taxon run pending
 - [x] MAFFT and IQ-TREE 2 command wrappers
 - [x] IQ-TREE ancestral-state posterior parser
 - [x] Held-out sequence comparison metrics; full leave-one-species-out orchestration pending
@@ -33,7 +33,7 @@ pytest
 streamlit run app.py
 ```
 
-Install MAFFT, IQ-TREE 2, and the NCBI Datasets CLI separately and ensure their executables are on PATH. See [docs/INSTALLATION.md](docs/INSTALLATION.md) and [docs/REFERENCE_ASSEMBLIES.md](docs/REFERENCE_ASSEMBLIES.md) for pinned accessions and caveats.
+Install MAFFT, IQ-TREE 2, and the NCBI Datasets CLI separately and ensure their executables are on PATH. See [docs/INSTALLATION.md](docs/INSTALLATION.md), [docs/REFERENCE_ASSEMBLIES.md](docs/REFERENCE_ASSEMBLIES.md), and [docs/METHODOLOGY.md](docs/METHODOLOGY.md) for pinned accessions and analysis caveats.
 
 ## Data policy
 
