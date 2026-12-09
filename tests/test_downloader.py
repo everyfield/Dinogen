@@ -6,6 +6,7 @@ import pytest
 from dinogen.downloader import (
     DownloadError,
     extract_genomic_fastas,
+    extract_protein_fastas,
     sha256_file,
     validate_assembly_accession,
 )
